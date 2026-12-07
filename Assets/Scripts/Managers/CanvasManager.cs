@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-99)]
 public class CanvasManager : MonoBehaviour
 {
     private enum MenuType
@@ -28,10 +29,13 @@ public class CanvasManager : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject settingsMenu;
     [SerializeField] private GameObject pauseMenu;
+    [Header("Script References")]
+    private PlayerController playerController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        GameManager.Instance.OnPlayerSpawned += OnPlayerSpawned;
         if (startButton)
             startButton.onClick.AddListener(() => SceneManager.LoadScene("SampleScene"));
         if (settingsButton)
@@ -41,9 +45,19 @@ public class CanvasManager : MonoBehaviour
         if (backButton)
             backButton.onClick.AddListener(() => SetMenu(MenuType.MainMenu));
         if (resumeButton)
-            resumeButton.onClick.AddListener(() => SetMenu(MenuType.None));
+            resumeButton.onClick.AddListener(() =>
+            {
+                SetMenu(MenuType.None);
+                Time.timeScale = 1f;
+                playerController.enabled = true;
+            });
         if (mainMenuButton)
-            mainMenuButton.onClick.AddListener(() => SceneManager.LoadScene("Title"));
+            mainMenuButton.onClick.AddListener(() =>
+            {
+                SceneManager.LoadScene("Title");
+                Time.timeScale = 1f;
+                playerController.enabled = true;
+            });
 
         if (livesText)
         {
@@ -62,10 +76,14 @@ public class CanvasManager : MonoBehaviour
             if (pauseMenu.activeSelf)
             {
                 SetMenu(MenuType.None);
+                Time.timeScale = 1f;
+                playerController.enabled = true;
             }
             else
             {
                 SetMenu(MenuType.PauseMenu);
+                Time.timeScale = 0f;
+                playerController.enabled = false;
             }
         }
     }
@@ -95,6 +113,7 @@ public class CanvasManager : MonoBehaviour
             mainMenuButton.onClick.RemoveAllListeners();
         if (livesText)
             GameManager.Instance.OnLivesChanged.RemoveAllListeners();
+        GameManager.Instance.OnPlayerSpawned -= OnPlayerSpawned;
     }
 
     void SetMenu(MenuType type)
@@ -102,5 +121,9 @@ public class CanvasManager : MonoBehaviour
         if (mainMenu) mainMenu.SetActive(type == MenuType.MainMenu);
         if (settingsMenu) settingsMenu.SetActive(type == MenuType.SettingsMenu);
         if (pauseMenu) pauseMenu.SetActive(type == MenuType.PauseMenu);
+    }
+    void OnPlayerSpawned(PlayerController player)
+    {
+        playerController = player;
     }
 }
