@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePickup
   type: 0
+  pickupSound: {fileID: 8300000, guid: 49b38ed9973d5a849bb5e1fc010f836c, type: 3}
 --- !u!61 &8076688750486917872
 BoxCollider2D:
   m_ObjectHideFlags: 0

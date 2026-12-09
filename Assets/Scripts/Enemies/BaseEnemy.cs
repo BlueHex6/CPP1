@@ -31,6 +31,8 @@ public abstract class BaseEnemy : MonoBehaviour
 
     public virtual void TakeDamage(int damage, DamageType damageType = DamageType.Default)
     {
+
+        AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.stompSound, gameObject, AudioPlayback.Instance.sfxMixer);
         health -= damage;
         if (health <= 0)
         {

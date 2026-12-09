@@ -95,6 +95,7 @@ public class PlayerController : MonoBehaviour
             gndChk.SetGroundAfterJump();
             rb.linearVelocityY = 0f;
             rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.jumpSound, gameObject, AudioPlayback.Instance.sfxMixer);
         }
 
 
@@ -108,6 +109,7 @@ public class PlayerController : MonoBehaviour
         if (fireInput)
         {
             anim.SetTrigger("attack");
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.fireSound, gameObject, AudioPlayback.Instance.sfxMixer);
         }
         anim.SetInteger("currentJumps", currentJumps);
     }
@@ -129,6 +131,7 @@ public class PlayerController : MonoBehaviour
             jumpForce = initialJumpForce;
         }
         jumpForceCoroutine = StartCoroutine(JumpForceChangeCoroutine());
+        AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.powerup, gameObject, AudioPlayback.Instance.sfxMixer);
     }
 
     IEnumerator JumpForceChangeCoroutine()

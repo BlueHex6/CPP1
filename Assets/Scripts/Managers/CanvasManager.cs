@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 
 [DefaultExecutionOrder(-99)]
 public class CanvasManager : MonoBehaviour
@@ -84,6 +85,7 @@ public class CanvasManager : MonoBehaviour
                 SetMenu(MenuType.PauseMenu);
                 Time.timeScale = 0f;
                 playerController.enabled = false;
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.pauseSound, gameObject, AudioPlayback.Instance.sfxMixer);
             }
         }
     }

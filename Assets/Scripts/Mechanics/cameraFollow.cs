@@ -24,6 +24,15 @@ public class cameraFollow : MonoBehaviour
         GameManager.Instance.OnPlayerRespawned += (pc) => transform.position = new Vector3(pc.transform.position.x, pc.transform.position.y, transform.position.z);
     }
 
+    private void OnDestroy()
+    {
+        GameManager.Instance.OnPlayerSpawned -= OnPlayerSpawnCallback;
+        GameManager.Instance.OnPlayerRespawned -= OnPlayerRespawnedCallback;
+    }
+
+    void OnPlayerSpawnCallback(PlayerController pc) => target = pc.transform;
+    void OnPlayerRespawnedCallback(PlayerController pc) => transform.position = new Vector3(pc.transform.position.x, pc.transform.position.y, transform.position.z);
+
     //regular update function is specifically linked to the computers tick rate - useful for input handling / rendering
     //fixed update runs on an exact fixed time (60FPS = 1/60 = 0.0166666s) - this is useful for physics as a proper fixed update that is decoumpled from rendering
     //allows for more consistent physics behaviour.

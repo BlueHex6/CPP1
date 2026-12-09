@@ -308,7 +308,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DonutPlains1_DONE_7
+      name: END
       rect:
         serializedVersion: 2
         x: 333
@@ -483,9 +483,9 @@ TextureImporter:
       DonutPlains1_DONE_4: -3135234623664698759
       DonutPlains1_DONE_5: -5401252091279294996
       DonutPlains1_DONE_6: 6902963903534496507
-      DonutPlains1_DONE_7: -1207279636931453471
       DonutPlains1_DONE_8: 6343335243216876344
       DonutPlains1_DONE_9: 8963360740990433023
+      END: -1207279636931453471
       Level: -4424372450760166762
       coin: -6223913005026926526
       yoshi_coin: -7698091877536220419

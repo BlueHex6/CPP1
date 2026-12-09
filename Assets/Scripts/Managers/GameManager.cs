@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 
 [DefaultExecutionOrder(-100)] 
 public class GameManager : MonoBehaviour
@@ -117,6 +118,8 @@ public class GameManager : MonoBehaviour
     private void GameOver()
     {
         Debug.Log("Game Over Triggered");
+        RestartStats();
+        AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.defeat, gameObject, AudioPlayback.Instance.sfxMixer);
         SceneManager.LoadScene("GameOver");
         //game over scene switching logic can happen here
     }
@@ -125,5 +128,12 @@ public class GameManager : MonoBehaviour
     {
         playerInstance.transform.position = currentCheckpoint;
         OnPlayerRespawned?.Invoke(playerInstance);
+        AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.respawn, gameObject, AudioPlayback.Instance.sfxMixer);
+    }
+
+    void RestartStats()
+    {
+        lives = 3;
+        score = 0;
     }
 }
