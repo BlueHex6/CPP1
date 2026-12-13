@@ -10,6 +10,9 @@ public class SimplePickup : MonoBehaviour
 
     [SerializeField] private PickupType type;
 
+    public AudioClip pickupSound;
+    public virtual void OnPlayerPickup(PlayerController interactor) { }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
@@ -20,7 +23,7 @@ public class SimplePickup : MonoBehaviour
             {
 
                 case PickupType.Health:
-                    controller.lives++;
+                    GameManager.Instance.lives++;
                     break;
 
 
@@ -28,7 +31,10 @@ public class SimplePickup : MonoBehaviour
                     controller.JumpForceChange();
                     break;
             }
-
+            if (pickupSound)
+            {
+                AudioPlayback.Instance.RequestOneShotSound(pickupSound, AudioPlayback.Instance.sfxMixer);
+            }
             Destroy(gameObject);
         }
 

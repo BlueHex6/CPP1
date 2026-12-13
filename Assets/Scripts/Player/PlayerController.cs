@@ -14,48 +14,7 @@ public class PlayerController : MonoBehaviour
 
     #region Getters and Setters
 
-    [SerializeField] private int maxLives = 9;
-    private int _lives = 3; //internal lives value
-    public int lives
-    {
-        get { return _lives; }
-        set
-        {
-            if (value >= maxLives)
-            {
-                _lives = maxLives;
-            }
-            else if (value < 0)
-            {
-                _lives = 0;
-                //go to game over
-                Debug.Log("Game Over");
-            }
-            else if (_lives > value)
-            {
-                _lives = value;
-                //respawn goes here
-                Debug.Log("Respawn");
-            }
-            else
-            {
-                _lives = value;
-            }
-
-            Debug.Log($"Lives were changed to {_lives}");
-        }
-    } //finalized life gating
-
-    private int _score = 3;
-    public int score
-    {
-        get => _score;
-        set
-        {
-            _score = value;
-        }
-
-    }
+   
 
     #endregion
 
@@ -98,6 +57,8 @@ public class PlayerController : MonoBehaviour
     private Coroutine jumpForceCoroutine = null;
     #endregion
 
+    Shoot shoot;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -134,6 +95,7 @@ public class PlayerController : MonoBehaviour
             gndChk.SetGroundAfterJump();
             rb.linearVelocityY = 0f;
             rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.jumpSound, gameObject, AudioPlayback.Instance.sfxMixer);
         }
 
 
@@ -147,6 +109,7 @@ public class PlayerController : MonoBehaviour
         if (fireInput)
         {
             anim.SetTrigger("attack");
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.fireSound, gameObject, AudioPlayback.Instance.sfxMixer);
         }
         anim.SetInteger("currentJumps", currentJumps);
     }
@@ -155,7 +118,7 @@ public class PlayerController : MonoBehaviour
     //{
     //    if (sr.flipX && moveX > 0f || !sr.flipX && moveX< 0f)
     //    {
-    //        sr.flipX = !sr.flipX;
+    //        sr.flipX = ! X;
     //    }
     //}
 
@@ -168,6 +131,7 @@ public class PlayerController : MonoBehaviour
             jumpForce = initialJumpForce;
         }
         jumpForceCoroutine = StartCoroutine(JumpForceChangeCoroutine());
+        AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.powerup, gameObject, AudioPlayback.Instance.sfxMixer);
     }
 
     IEnumerator JumpForceChangeCoroutine()
