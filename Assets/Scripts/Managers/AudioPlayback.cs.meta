@@ -1,2 +1,24 @@
 fileFormatVersion: 2
 guid: d645085645082aa4286a2431739a6b7e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - jumpSound: {fileID: 8300000, guid: bccd8c4acb554b64786895d584094ae9, type: 3}
+  - fireSound: {fileID: 8300000, guid: 023df87dcc62ee54e913df877eb31cc8, type: 3}
+  - oneUpSound: {fileID: 8300000, guid: 49b38ed9973d5a849bb5e1fc010f836c, type: 3}
+  - pauseSound: {fileID: 8300000, guid: 76562fa01124a984bac96fa2df98e066, type: 3}
+  - stompSound: {fileID: 8300000, guid: 0995999948c3ffc4ca43248017b21879, type: 3}
+  - victory: {fileID: 8300000, guid: af1153a9e8a602345b442f29dade6a8f, type: 3}
+  - defeat: {fileID: 8300000, guid: 2779174e441f32b40832043c2fcdefe7, type: 3}
+  - respawn: {fileID: 8300000, guid: 156a184288424f14a8370ced1e4581a5, type: 3}
+  - powerup: {fileID: 8300000, guid: b03d9f2cce74c734294a6443d3b2fc33, type: 3}
+  - airjump: {fileID: 8300000, guid: 272dda001e478ce4da03456dfe02663e, type: 3}
+  - masterMixer: {fileID: 24300002, guid: d0c668b2a9d6f1e43b12b6e37b7ca3ba, type: 2}
+  - musicMixer: {fileID: -2466565227453420516, guid: d0c668b2a9d6f1e43b12b6e37b7ca3ba, type: 2}
+  - sfxMixer: {fileID: 8686476447249821798, guid: d0c668b2a9d6f1e43b12b6e37b7ca3ba, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

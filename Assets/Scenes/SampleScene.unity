@@ -1879,8 +1879,8 @@ MonoBehaviour:
   oneUpSound: {fileID: 8300000, guid: 49b38ed9973d5a849bb5e1fc010f836c, type: 3}
   pauseSound: {fileID: 8300000, guid: 76562fa01124a984bac96fa2df98e066, type: 3}
   stompSound: {fileID: 8300000, guid: 0995999948c3ffc4ca43248017b21879, type: 3}
-  victory: {fileID: 8300000, guid: e7c58693cab7d1949b08b7b821c0eb0c, type: 3}
-  defeat: {fileID: 8300000, guid: b85bfaabd0ceaf14e9ec4446678ed3f9, type: 3}
+  victory: {fileID: 8300000, guid: af1153a9e8a602345b442f29dade6a8f, type: 3}
+  defeat: {fileID: 8300000, guid: 2779174e441f32b40832043c2fcdefe7, type: 3}
   respawn: {fileID: 8300000, guid: 156a184288424f14a8370ced1e4581a5, type: 3}
   powerup: {fileID: 8300000, guid: b03d9f2cce74c734294a6443d3b2fc33, type: 3}
   airjump: {fileID: 8300000, guid: 272dda001e478ce4da03456dfe02663e, type: 3}
@@ -2502,7 +2502,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1207279636931453471, guid: 7f2e822eeb382ea4dbe3c2787786d797, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2510,7 +2510,7 @@ SpriteRenderer:
   m_Size: {x: 3.125, y: 9.1875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &834699107
@@ -2540,7 +2540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afa5ed944c880b24488f375c4f41c594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndLevel
-  pickupSound: {fileID: 8300000, guid: e7c58693cab7d1949b08b7b821c0eb0c, type: 3}
+  pickupSound: {fileID: 8300000, guid: af1153a9e8a602345b442f29dade6a8f, type: 3}
 --- !u!61 &834699109
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3555,7 +3555,7 @@ GameObject:
   - component: {fileID: 1230366555}
   - component: {fileID: 1230366554}
   m_Layer: 0
-  m_Name: Title BGM
+  m_Name: BGM
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3572,10 +3572,10 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -2466565227453420516, guid: d0c668b2a9d6f1e43b12b6e37b7ca3ba, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 41beea8f8eb1847488692d4a74ad20e2, type: 3}
+  m_Resource: {fileID: 8300000, guid: ef6664411912f1c4d90e9c08dfa9337c, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
-  m_Pitch: 3
+  m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
@@ -5129,7 +5129,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2045136515, guid: bd64739a0da8e2747829b0527366e901, type: 3}
+  m_Sprite: {fileID: 6927981411972597962, guid: 82eb4cef7d269b647ac6dfd12804b8d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5211,8 +5211,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1.9375}
-    newSize: {x: 1, y: 1.9375}
+    oldSize: {x: 0.9375, y: 1.9375}
+    newSize: {x: 2, y: 3.6875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
